@@ -1,0 +1,48 @@
+-- Infinite Health System
+local player = {
+    name = "Player",
+    health = 100,
+    maxHealth = 100,
+    isInvincible = true
+}
+
+-- Function to set invincible (unlimited health)
+function player:takeDamage(damage)
+    if self.isInvincible then
+        print(self.name .. " is invincible! No damage taken.")
+        return
+    end
+    self.health = self.health - damage
+    if self.health <= 0 then
+        self.health = 0
+        print(self.name .. " has died.")
+    end
+end
+
+-- Function to heal player
+function player:heal(amount)
+    self.health = self.health + amount
+    if self.health > self.maxHealth then
+        self.health = self.maxHealth
+    end
+    print(self.name .. " healed to " .. self.health .. " HP")
+end
+
+-- Function to toggle invincibility
+function player:toggleInvincible()
+    self.isInvincible = not self.isInvincible
+    if self.isInvincible then
+        print(self.name .. " is now INVINCIBLE!")
+    else
+        print(self.name .. " is now MORTAL.")
+    end
+end
+
+-- Test
+print("Health: " .. player.health)
+player:takeDamage(50)  -- ไม่โดนดาเมจเพราะ invincible
+print("Health after damage: " .. player.health)
+
+player:toggleInvincible()  -- ปิด invincible
+player:takeDamage(30)      -- โดนดาเมจ
+print("Health after damage: " .. player.health)
